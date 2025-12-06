@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinChat - Build Wealth Together</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0052d4;
+            --secondary: #00c853;
+            --dark: #1a1a2e;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: opacity 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Page transition effect */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Top Bar (Facebook-style) */
+        .mobile-top-bar {
+            display: none;
+            background: white;
+            padding: 0.8rem 1rem;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mobile-top-bar .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-top-bar .logo i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .mobile-top-bar .logo h1 {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mobile-top-bar-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .mobile-top-bar-actions i {
+            font-size: 1.2rem;
+            color: var(--gray-700);
+            cursor: pointer;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .logo h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #00b248;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-xs {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* Main Layout */
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Sidebar - Desktop */
+        .sidebar-left {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Sidebar - Mobile */
+        .sidebar-mobile {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            overflow-y: auto;
+            transition: left 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding-top: 60px;
+        }
+
+        .sidebar-mobile.active {
+            left: 0;
+        }
+
+        .sidebar-mobile .sidebar-content {
+            padding: 1.5rem;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .sidebar-left h3 {
+            margin-bottom: 1.5rem;
+            color: var(--gray-800);
+            font-size: 1.1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem 0.5rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            color: var(--gray-700);
+            text-decoration: none;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        .menu-item i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .communities {
+            margin-top: 2rem;
+        }
+
+        .community-tag {
+            display: inline-block;
+            background: var(--gray-100);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            margin: 0.3rem;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            cursor: pointer;
+        }
+
+        /* Home Page */
+        .main-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .post-composer {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .composer-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .avatar-sm {
+            width: 40px;
+            height: 40px;
+            font-size: 0.9rem;
+        }
+
+        .avatar-lg {
+            width: 80px;
+            height: 80px;
+            font-size: 1.8rem;
+        }
+
+        .composer-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            resize: none;
+            font-size: 1rem;
+        }
+
+        /* Friends Page */
+        .friends-page, .library-page, .profile-page, .learning-page {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-header h2 {
+            font-size: 1.8rem;
+            color: var(--gray-800);
+        }
+
+        /* Mobile Bottom Navigation */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 0.8rem 1rem;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray-700);
+            transition: color 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--primary);
+        }
+
+        .mobile-nav-item span {
+            font-size: 0.7rem;
+        }
+
+        /* Mobile Search Bar */
+        .mobile-search-bar {
+            display: none;
+            background: white;
+            padding: 1rem;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            box-shadow: var(--shadow);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-search-bar.active {
+            transform: translateY(0);
+        }
+
+        .mobile-search-bar input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* FRIENDS PAGE STYLES */
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .friend-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .friend-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .friend-card .avatar {
+            margin-bottom: 1rem;
+            width: 80px;
+            height: 80px;
+            font-size: 1.5rem;
+        }
+
+        .friend-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .friend-card .role {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .friend-card .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .interest-tag {
+            background: var(--gray-100);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--gray-700);
+        }
+
+        .friend-actions {
+            display: flex;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .friend-actions .btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .friend-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: 1rem;
+        }
+
+        .friend-tab {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+        }
+
+        .friend-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* LIBRARY PAGE STYLES */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-card.featured {
+            border: 2px solid var(--secondary);
+        }
+
+        .book-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #1a1a2e, #0066ff);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .book-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-info p {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .book-progress {
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 3px;
+        }
+
+        /* MESSAGES PAGE STYLES */
+        .messages-page {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            height: calc(100vh - 90px);
+            background: white;
+            margin: 0;
+            max-width: none;
+            padding: 0;
+        }
+
+        .conversations-sidebar {
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            overflow-y: auto;
+        }
+
+        .conversations-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .conversation-item:hover, .conversation-item.active {
+            background: var(--gray-100);
+        }
+
+        .conversation-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .conversation-info p {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .message.sent {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received {
+            background: var(--gray-100);
+            color: var(--dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input-area input {
+            flex-grow: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* PROFILE PAGE STYLES */
+        .profile-header {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .profile-cover {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius);
+            margin-bottom: 80px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: 1rem;
+        }
+
+        .profile-tab {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+        }
+
+        .profile-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .achievement-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* LEARNING PATH STYLES */
+        .learning-path {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .path-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .path-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .path-content {
+            flex-grow: 1;
+        }
+
+        .path-progress {
+            margin-top: 0.5rem;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .module-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .status-in-progress {
+            background: var(--primary);
+            color: white;
+        }
+
+        .status-locked {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 240px 1fr;
+            }
+            
+            .sidebar-right {
+                display: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+                margin-top: 60px;
+            }
+            
+            .sidebar-left {
+                display: none;
+            }
+            
+            .mobile-top-bar {
+                display: flex;
+            }
+            
+            .mobile-bottom-nav {
+                display: flex;
+            }
+            
+            header {
+                display: none;
+            }
+            
+            .friends-page, .library-page, .profile-page, .learning-page {
+                padding: 1rem;
+                margin-top: 60px;
+                margin-bottom: 70px;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .main-feed {
+                margin-top: 0;
+            }
+            
+            /* Messages page mobile */
+            .messages-page {
+                grid-template-columns: 1fr;
+                height: calc(100vh - 130px);
+                margin-top: 60px;
+            }
+            
+            .conversations-sidebar {
+                display: none;
+            }
+            
+            .conversations-sidebar.active {
+                display: block;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                bottom: 70px;
+                z-index: 1001;
+            }
+            
+            .chat-area {
+                display: none;
+            }
+            
+            .chat-area.active {
+                display: flex;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                bottom: 70px;
+                z-index: 1001;
+            }
+            
+            .back-button {
+                background: none;
+                border: none;
+                font-size: 1.2rem;
+                color: var(--primary);
+                cursor: pointer;
+                display: none;
+            }
+            
+            .back-button.active {
+                display: block;
+            }
+            
+            /* Profile page mobile */
+            .profile-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            /* Adjust content for mobile */
+            .post-composer {
+                padding: 1rem;
+            }
+            
+            .composer-header {
+                margin-bottom: 1rem;
+            }
+            
+            .post-card {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .friends-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .book-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .profile-cover {
+                height: 150px;
+            }
+            
+            .path-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .friends-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .post-composer {
+                border-radius: 0;
+                box-shadow: none;
+                border-bottom: 1px solid var(--gray-200);
+            }
+            
+            .mobile-top-bar {
+                padding: 0.8rem;
+            }
+            
+            .mobile-bottom-nav {
+                padding: 0.6rem 0.5rem;
+            }
+            
+            .friend-tabs, .profile-tabs {
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+            
+            .friend-tab, .profile-tab {
+                white-space: nowrap;
+            }
+            
+            .profile-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Top Bar (Facebook-style) -->
+    <div class="mobile-top-bar">
+        <div class="logo" id="mobileLogo">
+            <i class="fas fa-comments-dollar"></i>
+            <h1>FinChat</h1>
+        </div>
+        
+        <div class="mobile-top-bar-actions">
+            <i class="fas fa-search" id="mobileSearchBtn"></i>
+            <i class="fas fa-bell"></i>
+            <div class="avatar avatar-sm">JS</div>
+        </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="mobile-search-bar" id="mobileSearchBar">
+        <input type="text" placeholder="Search friends, posts, or topics...">
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <a href="#" class="mobile-nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="friends">
+            <i class="fas fa-user-friends"></i>
+            <span>Friends</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="messages">
+            <i class="fas fa-comment-dots"></i>
+            <span>Chat</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="library">
+            <i class="fas fa-book"></i>
+            <span>Library</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+            <span>Menu</span>
+        </a>
+    </div>
+
+    <!-- Mobile Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar-mobile" id="mobileSidebar">
+        <div class="sidebar-content">
+            <div class="user-profile" style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0; margin-bottom: 1.5rem; border-bottom: 1px solid var(--gray-200);">
+                <div class="avatar">JS</div>
+                <div>
+                    <h4 style="font-weight: 600;">John Smith</h4>
+                    <p style="font-size: 0.85rem; color: var(--gray-700);">Premium Member</p>
+                </div>
+            </div>
+            
+            <h3>Menu</h3>
+            <a href="#" class="menu-item active" data-page="home">
+                <i class="fas fa-home"></i> Home Feed
+            </a>
+            <a href="#" class="menu-item" data-page="friends">
+                <i class="fas fa-user-friends"></i> Friends
+            </a>
+            <a href="#" class="menu-item" data-page="messages">
+                <i class="fas fa-comment-dots"></i> Messages
+            </a>
+            <a href="#" class="menu-item" data-page="library">
+                <i class="fas fa-book"></i> Financial Library
+            </a>
+            <a href="#" class="menu-item" data-page="learning">
+                <i class="fas fa-graduation-cap"></i> Learning Path
+            </a>
+            <a href="#" class="menu-item" data-page="challenges">
+                <i class="fas fa-trophy"></i> Challenges
+            </a>
+            <a href="#" class="menu-item" data-page="profile">
+                <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+            
+            <div class="communities" style="margin-top: 2rem;">
+                <h3>My Communities</h3>
+                <div>
+                    <span class="community-tag">#StockMarketBeginners</span>
+                    <span class="community-tag">#DebtFreeJourney</span>
+                    <span class="community-tag">#SideHustleIdeas</span>
+                    <span class="community-tag">#FIREMovement</span>
+                    <span class="community-tag">#RealEstateInvesting</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-200);">
+                <button class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-plus"></i> Create Post
+                </button>
+                <button class="btn btn-outline" style="width: 100%; margin-top: 0.8rem;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Header -->
+    <header>
+        <div class="logo" id="homeLogo">
+            <i class="fas fa-comments-dollar"></i>
+            <h1>FinChat</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home">Feed</a>
+            <a href="#" class="nav-link" data-page="friends">Friends</a>
+            <a href="#" class="nav-link" data-page="messages">Messages</a>
+            <a href="#" class="nav-link" data-page="library">Library</a>
+            <a href="#" class="nav-link" data-page="profile">Profile</a>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="btn btn-outline">
+                <i class="fas fa-search"></i> Search
+            </button>
+            <button class="btn btn-primary" id="newPostBtn">
+                <i class="fas fa-plus"></i> New Post
+            </button>
+            <div class="avatar avatar-sm">JS</div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div class="page active" id="home-page">
+        <div class="container">
+            <!-- Left Sidebar (Desktop) -->
+            <div class="sidebar-left">
+                <div>
+                    <h3>Menu</h3>
+                    <a href="#" class="menu-item active" data-page="home">
+                        <i class="fas fa-home"></i> Home Feed
+                    </a>
+                    <a href="#" class="menu-item" data-page="friends">
+                        <i class="fas fa-user-friends"></i> Friends
+                    </a>
+                    <a href="#" class="menu-item" data-page="messages">
+                        <i class="fas fa-comment-dots"></i> Messages
+                    </a>
+                    <a href="#" class="menu-item" data-page="library">
+                        <i class="fas fa-book"></i> Financial Library
+                    </a>
+                    <a href="#" class="menu-item" data-page="learning">
+                        <i class="fas fa-graduation-cap"></i> Learning Path
+                    </a>
+                    <a href="#" class="menu-item" data-page="challenges">
+                        <i class="fas fa-trophy"></i> Challenges
+                    </a>
+                    <a href="#" class="menu-item" data-page="profile">
+                        <i class="fas fa-user-circle"></i> My Profile
+                    </a>
+                </div>
+                
+                <div class="communities">
+                    <h3>My Communities</h3>
+                    <div>
+                        <span class="community-tag">#StockMarketBeginners</span>
+                        <span class="community-tag">#DebtFreeJourney</span>
+                        <span class="community-tag">#SideHustleIdeas</span>
+                        <span class="community-tag">#FIREMovement</span>
+                        <span class="community-tag">#RealEstateInvesting</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Feed -->
+            <div class="main-feed">
+                <!-- Post Composer -->
+                <div class="post-composer">
+                    <div class="composer-header">
+                        <div class="avatar">JS</div>
+                        <div style="flex-grow: 1;">
+                            <h4>Share your financial wisdom</h4>
+                            <p>Ask a question, share a tip, or start a discussion</p>
+                        </div>
+                    </div>
+                    
+                    <textarea class="composer-input" placeholder="What's on your mind? Share a money tip, ask a question, or start a discussion..." rows="3"></textarea>
+                    
+                    <div class="composer-actions" style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                        <div class="action-icons" style="display: flex; gap: 1rem;">
+                            <i class="fas fa-image" title="Add Image"></i>
+                            <i class="fas fa-chart-pie" title="Add Chart"></i>
+                            <i class="fas fa-poll" title="Create Poll"></i>
+                            <i class="fas fa-book" title="Reference Book"></i>
+                        </div>
+                        <button class="btn btn-primary" id="postButton">Post to Feed</button>
+                    </div>
+                </div>
+
+                <!-- Post Card -->
+                <div class="post-card" style="background: white; border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1rem;">
+                    <div class="post-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div class="post-author" style="display: flex; align-items: center; gap: 12px;">
+                            <div class="avatar" style="background: linear-gradient(135deg, #ff6b6b, #ffa726);">AR</div>
+                            <div class="author-info">
+                                <h4>Alex Rivera</h4>
+                                <span>Small Business Owner • 2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="post-topic" style="background: var(--gray-100); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: var(--gray-700);">#Budgeting</div>
+                    </div>
+                    
+                    <div class="post-content" style="margin-bottom: 1.5rem;">
+                        <p>Just finished the "Zero-Based Budgeting" chapter in <strong>Our New Money</strong> and already saved $200 this month by tracking every dollar! 💰</p>
+                        <p>The envelope system might seem old-school, but it works! Who else is trying this method?</p>
+                    </div>
+                    
+                    <div class="post-stats" style="display: flex; gap: 1.5rem; margin-bottom: 1rem; color: var(--gray-700); font-size: 0.9rem;">
+                        <span><i class="fas fa-heart"></i> 42 Likes</span>
+                        <span><i class="fas fa-comment"></i> 18 Comments</span>
+                        <span><i class="fas fa-share"></i> 5 Shares</span>
+                    </div>
+                    
+                    <div class="post-actions" style="display: flex; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-200);">
+                        <button class="post-action-btn like-btn" style="display: flex; align-items: center; gap: 6px; padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: transparent; border: none; color: var(--gray-700); cursor: pointer; transition: all 0.3s;">
+                            <i class="far fa-heart"></i> Like
+                        </button>
+                        <button class="post-action-btn comment-btn" style="display: flex; align-items: center; gap: 6px; padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: transparent; border: none; color: var(--gray-700); cursor: pointer; transition: all 0.3s;">
+                            <i class="far fa-comment"></i> Comment
+                        </button>
+                        <button class="post-action-btn" style="display: flex; align-items: center; gap: 6px; padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: transparent; border: none; color: var(--gray-700); cursor: pointer; transition: all 0.3s;">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar-right" style="display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 90px;">
+                <!-- Book Promotion -->
+                <div class="book-promo" style="background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                    <span class="book-badge">FEATURED</span>
+                    <h3>Our New Money</h3>
+                    <p>Your guide to financial freedom. Start your journey today with the #1 book on FinChat.</p>
+                    
+                    <div class="book-progress" style="margin: 1.5rem 0;">
+                        <div class="progress-text" style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.5rem;">
+                            <span>Your Progress</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar" style="height: 6px; background: rgba(255, 255, 255, 0.2); border-radius: 3px; overflow: hidden;">
+                            <div class="progress-fill" style="height: 100%; background: var(--secondary); width: 65%; border-radius: 3px;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" id="readBookBtn" style="width: 100%; text-align: center; margin-top: 1rem;">
+                        <i class="fas fa-book-open"></i> Continue Reading
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Friends Page -->
+    <div class="page" id="friends-page">
+        <div class="friends-page">
+            <div class="page-header">
+                <h2>Friends & Connections</h2>
+                <div>
+                    <button class="btn btn-primary" id="addFriendBtn">
+                        <i class="fas fa-user-plus"></i> Add Friend
+                    </button>
+                </div>
+            </div>
+            
+            <div class="friend-tabs">
+                <button class="friend-tab active" data-tab="all">All Friends (42)</button>
+                <button class="friend-tab" data-tab="online">Online Now (8)</button>
+                <button class="friend-tab" data-tab="requests">Friend Requests (3)</button>
+                <button class="friend-tab" data-tab="mentors">Mentors (5)</button>
+            </div>
+            
+            <div class="search-bar" style="display: flex; margin-bottom: 2rem; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);">
+                <input type="text" placeholder="Search friends by name, interest, or expertise..." style="flex-grow: 1; padding: 1rem 1.5rem; border: none; font-family: 'Inter', sans-serif; font-size: 1rem;">
+                <button style="padding: 0 1.5rem; background: var(--primary); color: white; border: none; cursor: pointer;">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="friends-grid">
+                <!-- Friend Card 1 -->
+                <div class="friend-card">
+                    <div class="avatar" style="background: linear-gradient(135deg, #ff6b6b, #ffa726);">AR</div>
+                    <h4>Alex Rivera</h4>
+                    <div class="role">Small Business Owner</div>
+                    <div class="interests">
+                        <span class="interest-tag">#Budgeting</span>
+                        <span class="interest-tag">#Entrepreneurship</span>
+                        <span class="interest-tag">#SideHustle</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-circle" style="color: var(--secondary); font-size: 0.7rem;"></i>
+                        <span style="font-size: 0.8rem; color: var(--gray-700);">Online</span>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-comment"></i> Message
+                        </button>
+                        <button class="btn btn-outline btn-sm remove-friend">
+                            <i class="fas fa-user-minus"></i> Remove
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Friend Card 2 -->
+                <div class="friend-card">
+                    <div class="avatar" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">MP</div>
+                    <h4>Morgan Patel</h4>
+                    <div class="role">Finance Mentor</div>
+                    <div class="interests">
+                        <span class="interest-tag">#Investing</span>
+                        <span class="interest-tag">#ETFs</span>
+                        <span class="interest-tag">#Retirement</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-circle" style="color: var(--secondary); font-size: 0.7rem;"></i>
+                        <span style="font-size: 0.8rem; color: var(--gray-700);">Online</span>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-comment"></i> Message
+                        </button>
+                        <button class="btn btn-outline btn-sm remove-friend">
+                            <i class="fas fa-user-minus"></i> Remove
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Friend Card 3 -->
+                <div class="friend-card">
+                    <div class="avatar" style="background: linear-gradient(135deg, #9c88ff, #8c7ae6);">TK</div>
+                    <h4>Taylor Kim</h4>
+                    <div class="role">Student & Budget Enthusiast</div>
+                    <div class="interests">
+                        <span class="interest-tag">#StudentFinance</span>
+                        <span class="interest-tag">#FrugalLiving</span>
+                        <span class="interest-tag">#DebtFree</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-circle" style="color: var(--gray-300); font-size: 0.7rem;"></i>
+                        <span style="font-size: 0.8rem; color: var(--gray-700);">2 hours ago</span>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-comment"></i> Message
+                        </button>
+                        <button class="btn btn-outline btn-sm remove-friend">
+                            <i class="fas fa-user-minus"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages Page -->
+    <div class="page" id="messages-page">
+        <div class="messages-page">
+            <!-- Conversations Sidebar -->
+            <div class="conversations-sidebar active">
+                <div class="conversations-header">
+                    <h3>Messages</h3>
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-edit"></i> New Chat
+                    </button>
+                </div>
+                
+                <div class="conversation-item active" data-chat="alex">
+                    <div class="avatar avatar-sm" style="background: linear-gradient(135deg, #ff6b6b, #ffa726);">AR</div>
+                    <div class="conversation-info">
+                        <h4>Alex Rivera</h4>
+                        <p>Hey! Did you try the envelope budgeting method yet?</p>
+                    </div>
+                    <span style="margin-left: auto; font-size: 0.8rem; color: var(--gray-700);">10:42 AM</span>
+                </div>
+                
+                <div class="conversation-item" data-chat="morgan">
+                    <div class="avatar avatar-sm" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">MP</div>
+                    <div class="conversation-info">
+                        <h4>Morgan Patel</h4>
+                        <p>Reminder: Q&A session starts in 1 hour!</p>
+                    </div>
+                    <span style="margin-left: auto; font-size: 0.8rem; color: var(--gray-700);">Yesterday</span>
+                </div>
+                
+                <div class="conversation-item" data-chat="taylor">
+                    <div class="avatar avatar-sm" style="background: linear-gradient(135deg, #9c88ff, #8c7ae6);">TK</div>
+                    <div class="conversation-info">
+                        <h4>Taylor Kim</h4>
+                        <p>Thanks for the book recommendation!</p>
+                    </div>
+                    <span style="margin-left: auto; font-size: 0.8rem; color: var(--gray-700);">2 days ago</span>
+                </div>
+                
+                <div class="conversation-item" data-chat="samantha">
+                    <div class="avatar avatar-sm" style="background: linear-gradient(135deg, #ff9ff3, #f368e0);">SM</div>
+                    <div class="conversation-info">
+                        <h4>Samantha Miller</h4>
+                        <p>I found a great ETF for beginners!</p>
+                    </div>
+                    <span style="margin-left: auto; font-size: 0.8rem; color: var(--gray-700);">3 days ago</span>
+                </div>
+            </div>
+            
+            <!-- Chat Area -->
+            <div class="chat-area active">
+                <div class="chat-header">
+                    <button class="back-button" id="backToConversations">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="avatar avatar-sm" style="background: linear-gradient(135deg, #ff6b6b, #ffa726);">AR</div>
+                    <div style="flex-grow: 1;">
+                        <h4>Alex Rivera</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray-700);">Small Business Owner • Online</p>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <i class="fas fa-phone" style="color: var(--primary); cursor: pointer;"></i>
+                        <i class="fas fa-video" style="color: var(--primary); cursor: pointer;"></i>
+                        <i class="fas fa-info-circle" style="color: var(--gray-700); cursor: pointer;"></i>
+                    </div>
+                </div>
+                
+                <div class="chat-messages">
+                    <div class="message received">
+                        <p>Hey! Did you try the envelope budgeting method from "Our New Money" yet?</p>
+                        <div class="message-time">10:30 AM</div>
+                    </div>
+                    
+                    <div class="message sent">
+                        <p>Yes! I started last week. Already saved $50 by being more mindful of my grocery spending.</p>
+                        <div class="message-time">10:35 AM</div>
+                    </div>
+                    
+                    <div class="message received">
+                        <p>That's awesome! Which envelopes are you using? I'm doing 5: Groceries, Dining Out, Entertainment, Transportation, and Misc.</p>
+                        <div class="message-time">10:42 AM</div>
+                    </div>
+                    
+                    <div class="message sent">
+                        <p>Similar setup! I added a "Learning" envelope for books and courses. The book really changed how I view money!</p>
+                        <div class="message-time">10:45 AM</div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-plus-circle" style="color: var(--primary); cursor: pointer; font-size: 1.2rem;"></i>
+                        <i class="fas fa-image" style="color: var(--gray-700); cursor: pointer;"></i>
+                    </div>
+                    <input type="text" placeholder="Type your message...">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Library Page -->
+    <div class="page" id="library-page">
+        <div class="library-page">
+            <div class="page-header">
+                <h2>Financial Library</h2>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Content
+                    </button>
+                </div>
+            </div>
+            
+            <div class="book-grid">
+                <!-- Featured Book -->
+                <div class="book-card featured">
+                    <span class="book-badge">FEATURED</span>
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>Our New Money</h4>
+                        <p>Your complete guide to financial freedom. Learn budgeting, investing, and wealth-building strategies.</p>
+                        <div class="book-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.5rem;">
+                                <span>65% Complete</span>
+                                <span>Chapter 8/12</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            Continue Reading
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Book 2 -->
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #00b09b, #96c93d);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>Investing 101</h4>
+                        <p>Beginner's guide to the stock market, ETFs, and building your first portfolio.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-shopping-cart"></i> Buy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 3 -->
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #ff6b6b, #ffa726);">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>Debt-Free Journey</h4>
+                        <p>Practical strategies to eliminate debt and build financial security.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-shopping-cart"></i> Buy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 4 -->
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #9c88ff, #8c7ae6);">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>Real Estate Basics</h4>
+                        <p>Understanding property investment, mortgages, and rental income.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-shopping-cart"></i> Buy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 5 -->
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #fdcb6e, #e17055);">
+                        <i class="fas fa-retirement-cap"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>Retirement Planning</h4>
+                        <p>How to build a retirement fund that lasts through your golden years.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-shopping-cart"></i> Buy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 6 -->
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="book-info">
+                        <h4>Money Mindset</h4>
+                        <p>Transform your relationship with money and overcome limiting beliefs.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-shopping-cart"></i> Buy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="page" id="profile-page">
+        <div class="profile-page">
+            <div class="profile-header">
+                <div class="profile-cover"></div>
+                <div class="profile-info">
+                    <div class="avatar avatar-lg">JS</div>
+                    <div style="flex-grow: 1;">
+                        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">John Smith</h2>
+                        <p style="color: var(--gray-700); margin-bottom: 0.5rem;">Premium Member • Financial Journey: 8 months</p>
+                        <p>"Transforming my financial life one chapter at a time with Our New Money!"</p>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">42</div>
+                        <div class="stat-label">Friends</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">128</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">65%</div>
+                        <div class="stat-label">Book Progress</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Mentors</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="posts">My Posts</button>
+                <button class="profile-tab" data-tab="achievements">Achievements</button>
+                <button class="profile-tab" data-tab="goals">Financial Goals</button>
+                <button class="profile-tab" data-tab="portfolio">Portfolio</button>
+                <button class="profile-tab" data-tab="settings">Settings</button>
+            </div>
+            
+            <!-- Achievements Tab Content -->
+            <div id="achievements-content" style="display: block;">
+                <h3 style="margin-bottom: 1.5rem;">My Achievements</h3>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <i class="fas fa-book-reader"></i>
+                        <h4>Book Worm</h4>
+                        <p style="font-size: 0.8rem; color: var(--gray-700);">Read 5+ chapters</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-piggy-bank"></i>
+                        <h4>Saver</h4>
+                        <p style="font-size: 0.8rem; color: var(--gray-700);">Saved $1,000+</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-comments"></i>
+                        <h4>Community Star</h4>
+                        <p style="font-size: 0.8rem; color: var(--gray-700);">50+ helpful posts</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Quick Learner</h4>
+                        <p style="font-size: 0.8rem; color: var(--gray-700);">Complete 3 courses</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-user-friends"></i>
+                        <h4>Connector</h4>
+                        <p style="font-size: 0.8rem; color: var(--gray-700);">Add 20+ friends</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-trophy"></i>
+                        <h4>Consistent</h4>
+                        <p style="font-size: 0.8rem; color: var(--gray-700);">30-day streak</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Goals Tab Content -->
+            <div id="goals-content" style="display: none; margin-top: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">My Financial Goals</h3>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <h4>Emergency Fund</h4>
+                            <span class="module-status status-in-progress">In Progress</span>
+                        </div>
+                        <p style="color: var(--gray-700); margin-bottom: 1rem;">Save $10,000 for emergencies</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.5rem;">
+                            <span>$6,500 saved</span>
+                            <span>65%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-header">
+                            <h4>Debt Free</h4>
+                            <span class="module-status status-in-progress">In Progress</span>
+                        </div>
+                        <p style="color: var(--gray-700); margin-bottom: 1rem;">Pay off $15,000 in student loans</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.5rem;">
+                            <span>$6,000 paid</span>
+                            <span>40%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Path Page -->
+    <div class="page" id="learning-page">
+        <div class="learning-page">
+            <div class="page-header">
+                <h2>My Learning Path</h2>
+                <div>
+                    <span style="color: var(--gray-700);">Progress: 42% Complete</span>
+                </div>
+            </div>
+            
+            <div class="path-card">
+                <div class="path-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="path-content">
+                    <h3>Our New Money Mastery</h3>
+                    <p style="color: var(--gray-700); margin-bottom: 0.5rem;">Complete guide to financial independence based on the book</p>
+                    <div class="path-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.5rem;">
+                            <span>8 of 12 modules complete</span>
+                            <span>65%</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary">
+                    Continue
+                </button>
+            </div>
+            
+            <h3 style="margin: 2rem 0 1rem 0;">Learning Modules</h3>
+            <div class="module-grid">
+                <div class="module-card">
+                    <div class="module-header">
+                        <h4>1. Money Mindset</h4>
+                        <span class="module-status status-completed">Completed</span>
+                    </div>
+                    <p style="color: var(--gray-700); margin-bottom: 1rem;">Transform your relationship with money and overcome limiting beliefs</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-clock"></i> 45 min</span>
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <h4>2. Budgeting Basics</h4>
+                        <span class="module-status status-completed">Completed</span>
+                    </div>
+                    <p style="color: var(--gray-700); margin-bottom: 1rem;">Learn to track expenses and create a budget that works for you</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-clock"></i> 60 min</span>
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <h4>8. Investment Foundations</h4>
+                        <span class="module-status status-in-progress">In Progress</span>
+                    </div>
+                    <p style="color: var(--gray-700); margin-bottom: 1rem;">Understand stocks, bonds, ETFs and build your first portfolio</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-clock"></i> 90 min</span>
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <h4>9. Retirement Planning</h4>
+                        <span class="module-status status-locked">Locked</span>
+                    </div>
+                    <p style="color: var(--gray-700); margin-bottom: 1rem;">Plan for your golden years with 401k, IRA, and pension strategies</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-clock"></i> 75 min</span>
+                        <span style="font-size: 0.85rem; color: var(--gray-700);"><i class="fas fa-star"></i> 4.7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Desktop only) -->
+    <footer style="display: none;">
+        <p>FinChat © 2023. Democratizing financial knowledge for everyone.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+            <a href="#" style="color: var(--primary); text-decoration: none;">Privacy Policy</a> • 
+            <a href="#" style="color: var(--primary); text-decoration: none;">Terms of Service</a> • 
+            <a href="#" style="color: var(--primary); text-decoration: none;">Careers</a> • 
+            <a href="#" style="color: var(--primary); text-decoration: none;">Contact</a>
+        </p>
+    </footer>
+
+    <script>
+        // Page Navigation System
+        document.addEventListener('DOMContentLoaded', function() {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link, .menu-item, .mobile-nav-item');
+            const homeLogo = document.getElementById('homeLogo');
+            const mobileLogo = document.getElementById('mobileLogo');
+            
+            // Mobile Sidebar Elements
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileSidebar = document.getElementById('mobileSidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+            const mobileSearchBar = document.getElementById('mobileSearchBar');
+            
+            // Function to switch pages
+            function switchPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                const targetPage = document.getElementById(`${pageId}-page`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Close mobile sidebar if open
+                closeMobileSidebar();
+                
+                // Close mobile search if open
+                mobileSearchBar.classList.remove('active');
+                
+                // For messages page on mobile, show conversations list
+                if (window.innerWidth <= 992 && pageId === 'messages') {
+                    const conversations = document.querySelector('.conversations-sidebar');
+                    const chatArea = document.querySelector('.chat-area');
+                    const backButton = document.getElementById('backToConversations');
+                    
+                    if (conversations && chatArea && backButton) {
+                        conversations.classList.add('active');
+                        chatArea.classList.remove('active');
+                        backButton.classList.remove('active');
+                    }
+                }
+                
+                // Update URL hash for bookmarking
+                window.location.hash = pageId;
+                
+                // Scroll to top on page change
+                window.scrollTo(0, 0);
+            }
+            
+            // Nav link click events
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        switchPage(pageId);
+                    }
+                });
+            });
+            
+            // Home logo click events
+            homeLogo?.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage('home');
+            });
+            
+            mobileLogo?.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage('home');
+            });
+            
+            // Mobile Sidebar Functions
+            function openMobileSidebar() {
+                mobileSidebar.classList.add('active');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeMobileSidebar() {
+                mobileSidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            // Mobile menu button
+            mobileMenuBtn?.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (mobileSidebar.classList.contains('active')) {
+                    closeMobileSidebar();
+                } else {
+                    openMobileSidebar();
+                }
+            });
+            
+            // Overlay click to close sidebar
+            sidebarOverlay?.addEventListener('click', closeMobileSidebar);
+            
+            // Mobile search button
+            mobileSearchBtn?.addEventListener('click', function() {
+                if (mobileSearchBar.classList.contains('active')) {
+                    mobileSearchBar.classList.remove('active');
+                } else {
+                    mobileSearchBar.classList.add('active');
+                    mobileSearchBar.querySelector('input').focus();
+                }
+            });
+            
+            // Close search when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!mobileSearchBar.contains(e.target) && 
+                    e.target !== mobileSearchBtn && 
+                    !mobileSearchBtn.contains(e.target)) {
+                    mobileSearchBar.classList.remove('active');
+                }
+            });
+            
+            // Messages Page Functionality
+            const conversationItems = document.querySelectorAll('.conversation-item');
+            const backToConversations = document.getElementById('backToConversations');
+            
+            conversationItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        const conversations = document.querySelector('.conversations-sidebar');
+                        const chatArea = document.querySelector('.chat-area');
+                        
+                        if (conversations && chatArea) {
+                            conversations.classList.remove('active');
+                            chatArea.classList.add('active');
+                            backToConversations.classList.add('active');
+                        }
+                    }
+                    
+                    // Update active conversation
+                    conversationItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update chat header (in real app, would load actual conversation)
+                    const avatar = this.querySelector('.avatar').cloneNode(true);
+                    const name = this.querySelector('h4').textContent;
+                    const chatHeader = document.querySelector('.chat-header');
+                    
+                    chatHeader.querySelector('.avatar').replaceWith(avatar);
+                    chatHeader.querySelector('h4').textContent = name;
+                });
+            });
+            
+            // Back to conversations button
+            backToConversations?.addEventListener('click', function() {
+                const conversations = document.querySelector('.conversations-sidebar');
+                const chatArea = document.querySelector('.chat-area');
+                
+                if (conversations && chatArea) {
+                    conversations.classList.add('active');
+                    chatArea.classList.remove('active');
+                    this.classList.remove('active');
+                }
+            });
+            
+            // Friend Tabs Functionality
+            const friendTabs = document.querySelectorAll('.friend-tab');
+            friendTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    friendTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Profile Tabs Functionality
+            const profileTabs = document.querySelectorAll('.profile-tab');
+            profileTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    profileTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show/hide tab content
+                    const tabId = this.getAttribute('data-tab');
+                    document.querySelectorAll('[id$="-content"]').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    
+                    const targetContent = document.getElementById(`${tabId}-content`);
+                    if (targetContent) {
+                        targetContent.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Post functionality
+            const postButton = document.getElementById('postButton');
+            const composerInput = document.querySelector('.composer-input');
+            
+            postButton?.addEventListener('click', function() {
+                const postContent = composerInput.value.trim();
+                
+                if (postContent) {
+                    showNotification('Post published successfully!');
+                    composerInput.value = '';
+                } else {
+                    showNotification('Please write something before posting!');
+                }
+            });
+            
+            // Like button functionality
+            document.querySelectorAll('.like-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.style.color = '#ff4757';
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.style.color = '';
+                    }
+                });
+            });
+            
+            // Add friend functionality
+            const addFriendBtn = document.getElementById('addFriendBtn');
+            addFriendBtn?.addEventListener('click', function() {
+                const modal = document.createElement('div');
+                modal.innerHTML = `
+                    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 2000;">
+                        <div style="background: white; padding: 2rem; border-radius: var(--radius); max-width: 500px; width: 90%;">
+                            <h3 style="margin-bottom: 1rem;">Add Friend</h3>
+                            <p style="margin-bottom: 1.5rem; color: var(--gray-700);">Find friends by email, username, or scan QR code.</p>
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                                <input type="text" placeholder="friend@example.com" style="flex-grow: 1; padding: 0.8rem; border: 1px solid var(--gray-200); border-radius: var(--radius-sm);">
+                                <button class="btn btn-primary">Search</button>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                                <button class="btn btn-outline" id="closeModal">Cancel</button>
+                                <button class="btn btn-primary">Send Request</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                
+                modal.querySelector('#closeModal').addEventListener('click', function() {
+                    modal.remove();
+                });
+                
+                // Close modal when clicking outside
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        modal.remove();
+                    }
+                });
+            });
+            
+            // Remove friend functionality
+            document.querySelectorAll('.remove-friend').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const friendCard = this.closest('.friend-card');
+                    const friendName = friendCard.querySelector('h4').textContent;
+                    
+                    if (confirm(`Are you sure you want to remove ${friendName} from your friends?`)) {
+                        friendCard.style.opacity = '0.5';
+                        setTimeout(() => {
+                            friendCard.remove();
+                            showNotification(`${friendName} removed from friends`);
+                        }, 300);
+                    }
+                });
+            });
+            
+            // Send message functionality in chat
+            const chatInput = document.querySelector('.chat-input-area input');
+            const sendBtn = document.querySelector('.chat-input-area .btn');
+            
+            sendBtn?.addEventListener('click', sendMessage);
+            chatInput?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            function sendMessage() {
+                if (!chatInput || chatInput.value.trim() === '') return;
+                
+                const messageText = chatInput.value;
+                const messagesContainer = document.querySelector('.chat-messages');
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message sent';
+                messageDiv.innerHTML = `
+                    <p>${messageText}</p>
+                    <div class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                `;
+                
+                messagesContainer.appendChild(messageDiv);
+                chatInput.value = '';
+                
+                // Auto-scroll to bottom
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Simulate reply after 1 second
+                setTimeout(() => {
+                    const replyDiv = document.createElement('div');
+                    replyDiv.className = 'message received';
+                    replyDiv.innerHTML = `
+                        <p>Thanks for sharing! I'll try that approach too.</p>
+                        <div class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                    `;
+                    messagesContainer.appendChild(replyDiv);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000);
+            }
+            
+            // Utility function for notifications
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 80px;
+                    right: 20px;
+                    background: var(--secondary);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: var(--radius-sm);
+                    z-index: 1000;
+                    box-shadow: var(--shadow);
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                `;
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(20px)';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+            
+            // Check URL hash on load
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(`${hash}-page`)) {
+                switchPage(hash);
+            } else {
+                switchPage('home');
+            }
+            
+            // Handle window resize
+            function handleResize() {
+                if (window.innerWidth > 992) {
+                    closeMobileSidebar();
+                    mobileSearchBar.classList.remove('active');
+                    
+                    // Ensure messages page shows both panels on desktop
+                    if (document.getElementById('messages-page').classList.contains('active')) {
+                        document.querySelector('.conversations-sidebar')?.classList.add('active');
+                        document.querySelector('.chat-area')?.classList.add('active');
+                        document.getElementById('backToConversations')?.classList.remove('active');
+                    }
+                }
+            }
+            
+            window.addEventListener('resize', handleResize);
+            
+            // Initialize
+            handleResize();
+        });
+    </script>
+</body>
+</html>
